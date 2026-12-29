@@ -1,7 +1,8 @@
 # Badges API Plus
 
 An easy-to-use API for adding custom badges to `ProfilePage`s and `CommentCell`s.
-This mod is an API, so it has no in-game function when installed alone. Badges API Plus is the predecessor to [Badges API](mod:jouca.badgesapi) and [Badgified](mod:dasshu.badgified) with help from Jouca.
+This mod is an API, so it has no in-game function when installed alone.
+Badges API Plus is the predecessor to [Badges API](mod:jouca.badgesapi) and [Badgified](mod:dasshu.badgified) with help from Jouca.
 
 ## Setup
 
@@ -46,3 +47,5 @@ $on_mod(Loaded) {
 - Badges can be changed at any time with `setName`, `setDescription`,
   `setCommentColor` and `setBadgeCallback`, and removed with `unregisterBadge`.
 - `getName`, `getDescription` and `getCommentColor` return a `Result`.
+
+And just like that, youre set. **Happy badging**!

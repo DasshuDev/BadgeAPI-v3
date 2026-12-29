@@ -5,16 +5,14 @@ using namespace geode::prelude;
 using namespace badges;
 
 $on_mod(Loaded) {
-    // RobTop's mod badges. Registered first so that they're shown first and
-    // their comment colors take priority over other badges.
     registerBadge(
         "advisor"_spr,
         "Rating Advisor",
         "Advisors can <cy>suggest</c> levels for a rating, "
         "with a difficulty and a tier: <cg>Rate</c>, <cy>Feature</c>, <co>Epic</c>, <cp>Legendary</c>, or <cl>Mythic</c>. "
-        "Advisor votes also carry extra weight when deciding <cr></c> difficulty.\n"
-        "<cl>--------------------</c>\n"
-        "<cy>Advisors cannot rate levels or moderate content.</c>\n"
+        "Advisor votes also carry extra weight when deciding <cr></c> difficulty.\n\n"
+        "<cl>--------------------</c>\n\n"
+        "<cy>Advisors cannot rate levels or moderate content.</c>\n\n"
         "<cy>All ratings are decided by RobTop.</c>",
         [](Badge const& badge) {
             if (badge.modStatus == ModStatus::Advisor) {
