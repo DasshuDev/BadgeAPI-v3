@@ -6,12 +6,27 @@
 		"mac": "2.2091",
 		"ios": "2.2091"
 	},
-	"id": "dasshudev.badgeapi-v3",
-	"name": "BadgeAPI-v3",
+	"id": "dasshu.badges-api-plus",
+	"name": "Badges API Plus",
 	"version": "v1.0.0-alpha.1",
-	"developer": "DasshuDev",
-	"description": "",
+	"developers": [
+		"DasshuDev",
+		"Jouca"
+	],
+	"description": "An API for adding custom badges to users.",
 	"dependencies": {
-		"geode.node-ids": ">=v1.23.3"
-	}
+		"geode.node-ids": ">=v1.25.1",
+		"alphalaneous.alphas-ui-pack": ">=v1.5.1"
+	},
+	"api": {
+		"include": [
+			"include/*.hpp"
+		]
+	},
+	"tags": [
+		"developer",
+		"interface",
+		"utility",
+		"api"
+	]
 }
