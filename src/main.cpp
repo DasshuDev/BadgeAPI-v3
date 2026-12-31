@@ -9,7 +9,8 @@ $on_mod(Loaded) {
         "advisor"_spr,
         "Rating Advisor",
         "Advisors can <cy>suggest</c> levels for a rating, "
-        "with a difficulty and a tier: <cg>Rate</c>, <cy>Feature</c>, <co>Epic</c>, <cp>Legendary</c>, or <cl>Mythic</c>. "
+        "with a difficulty and a tier: <cg>Rate</c>, <cy>Feature</c>, "
+        "<co>Epic</c>, <cp>Legendary</c>, or <cl>Mythic</c>. "
         "Advisor votes also carry extra weight when deciding <cr></c> difficulty.\n\n"
         "<cl>--------------------</c>\n\n"
         "<cy>Advisors cannot rate levels or moderate content.</c>\n\n"
@@ -25,7 +26,13 @@ $on_mod(Loaded) {
     registerBadge(
         "moderator"_spr,
         "Moderator",
-        "This user is a moderator.",
+        "Moderators can suggest levels for a rating, "
+        "respond to in-game <cy>reports</c>, <cy>delete comments</c>, "
+        "<cy>ban players</c> from posting, delete or relist <cy>levels</c>, "
+        "unlock levels for updating, and add <cy>Newgrounds</c> artists.\n\n"
+        "<cl>--------------------</c>\n\n"
+        "<cy>Moderators cannot rate levels.</c>\n\n"
+        "<cy>All ratings are decided by RobTop.</c>",
         [](Badge const& badge) {
             if (badge.modStatus == ModStatus::Moderator) {
                 showBadge(badge, CCSprite::createWithSpriteFrameName("modBadge_02_001.png"));
@@ -38,20 +45,15 @@ $on_mod(Loaded) {
     registerBadge(
         "leaderboard-moderator"_spr,
         "Leaderboard Moderator",
-        "This user is a leaderboard moderator.",
+        "Leaderboard Moderators review player <cy>stats</c> and "
+        "remove invalid scores from <cy>leaderboards</c>.\n\n"
+        "<cl>--------------------</c>\n\n"
+        "<cy>Leaderboard Moderators can only manage the leaderboards.</c>\n\n"
+        "<cy>They cannot rate levels or moderate content.</c>",
         [](Badge const& badge) {
             if (badge.modStatus == ModStatus::Leaderboard) {
                 showBadge(badge, CCSprite::createWithSpriteFrameName("modBadge_03_001.png"));
             }
-        }
-    );
-
-    registerBadge(
-        "test"_spr,
-        "Test Badge",
-        "It works!",
-        [](Badge const& badge) {
-            showBadge(badge, CCSprite::createWithSpriteFrameName("GJ_starsIcon_001.png"));
         }
     );
 }

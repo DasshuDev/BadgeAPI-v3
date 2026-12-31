@@ -23,6 +23,14 @@
 			"include/*.hpp"
 		]
 	},
+	"settings": {
+		"alternative-profile-badge-design": {
+			"name": "Show Badges Under Username",
+			"description": "Shows badges <cg>under</c> the username instead of <cy>beside</c> it on the profile.",
+			"type": "bool",
+			"default": true
+		}
+	},
 	"tags": [
 		"developer",
 		"interface",

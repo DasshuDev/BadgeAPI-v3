@@ -31,7 +31,7 @@ class $modify(BadgeCommentCell, CommentCell) {
         auto fields = m_fields.self();
         if (!fields->m_host) {
             fields->m_host = std::make_unique<BadgeHost>(Location::Comment, [this] { this->updateBadges(); });
-            fields->m_row = BadgeRow::create(fields->m_host.get(), m_compactMode ? 12.f : 16.f);
+            fields->m_row = BadgeRow::create(fields->m_host.get(), m_compactMode ? 12.f : 16.f, 2.f);
             // left of the username
             fields->m_row->setZOrder(-1);
         }

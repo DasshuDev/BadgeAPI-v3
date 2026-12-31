@@ -7,10 +7,11 @@
 // Shows the name, description and a large version of each of a user's badges
 class BadgePopup final : public Popup {
 public:
-    static BadgePopup* create(BadgeHost const& source);
+    // Opens on the first badge if no ID is given
+    static BadgePopup* create(BadgeHost const& source, std::string startID = "");
 
 private:
-    bool init(BadgeHost const& source);
+    bool init(BadgeHost const& source, std::string startID);
     void onArrow(CCObject* sender);
     void changePage(int delta);
     void updateIDs();

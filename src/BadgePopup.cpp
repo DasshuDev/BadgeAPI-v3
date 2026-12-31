@@ -23,9 +23,9 @@ static constexpr CarouselSlot CAROUSEL_SLOTS[] = {
     { 110.f, .25f, 0 },
 };
 
-BadgePopup* BadgePopup::create(BadgeHost const& source) {
+BadgePopup* BadgePopup::create(BadgeHost const& source, std::string startID) {
     auto ret = new BadgePopup();
-    if (ret->init(source)) {
+    if (ret->init(source, std::move(startID))) {
         ret->autorelease();
         return ret;
     }
@@ -33,9 +33,10 @@ BadgePopup* BadgePopup::create(BadgeHost const& source) {
     return nullptr;
 }
 
-bool BadgePopup::init(BadgeHost const& source) {
+bool BadgePopup::init(BadgeHost const& source, std::string startID) {
     if (!Popup::init(POPUP_SIZE)) return false;
     this->setID("badge-popup"_spr);
+    m_currentID = std::move(startID);
 
     for (auto const& badge : source.getBadges()) {
         m_sourceIDs.push_back(badge.id);
@@ -166,6 +167,11 @@ void BadgePopup::updateCarousel(bool animate) {
     }
 }
 
+// RobTop's mod badges, which main.cpp registers on behalf of the game
+static bool isVanillaBadge(std::string_view id) {
+    return id == "advisor"_spr || id == "moderator"_spr || id == "leaderboard-moderator"_spr;
+}
+
 void BadgePopup::updateInfo() {
     auto info = BadgeManager::get()->find(m_currentID);
 
@@ -173,7 +179,10 @@ void BadgePopup::updateInfo() {
     m_nameLabel->limitLabelWidth(260.f, .7f, .1f);
 
     std::string modName;
-    if (info) {
+    if (info && isVanillaBadge(info->id)) {
+        modName = "Added by: RobTop";
+    }
+    else if (info) {
         auto modID = info->id.substr(0, info->id.find('/'));
         auto mod = Loader::get()->getInstalledMod(modID);
         modName = fmt::format("Added by: {}", mod ? std::string(mod->getName()) : modID);
